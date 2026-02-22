@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Venue — Court</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--white:#ffffff;--off:#f7f7f5;--near-black:#111110;--mid:#555550;--light:#aaaaaa;--rule:#ddddda;--green:#16a34a}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--white);color:var(--near-black);font-size:14px;min-height:100vh}
+nav{height:52px;border-bottom:2px solid var(--near-black);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;background:var(--white);z-index:100}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;letter-spacing:-0.5px;color:var(--near-black);text-decoration:none}
+.logo-dot{color:var(--green)}
+.back-btn{font-size:13px;font-weight:600;color:var(--mid);background:none;border:none;cursor:pointer;padding:0;height:52px;display:flex;align-items:center;gap:6px;transition:color .15s}
+.back-btn:hover{color:var(--near-black)}
+.main{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - 52px);align-items:start}
+.left{border-right:1px solid var(--rule);padding-bottom:60px}
+.right{padding:32px 24px;position:sticky;top:52px}
+
+/* Venue banner */
+.venue-banner{padding:28px 32px;border-bottom:1px solid var(--rule);background:var(--near-black);color:var(--white)}
+.vb-sport{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.vb-name{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;text-transform:uppercase;letter-spacing:-0.5px;line-height:0.95;margin-bottom:6px}
+.vb-meta{font-size:13px;color:rgba(255,255,255,0.5)}
+
+/* Sections */
+.book-sec{border-bottom:1px solid var(--rule)}
+.book-sec-head{padding:16px 32px;background:var(--off);border-bottom:1px solid var(--rule);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--mid)}
+.book-sec-body{padding:20px 32px}
+
+/* Date */
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.date-btn{background:var(--white);border:1px solid var(--rule);padding:12px 4px;text-align:center;cursor:pointer;transition:all .15s;font-family:'IBM Plex Sans',sans-serif}
+.date-btn:hover{border-color:var(--near-black)}
+.date-btn.on{background:var(--near-black);border-color:var(--near-black);color:var(--white)}
+.db-day{font-size:10px;font-weight:600;color:var(--light);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.date-btn.on .db-day{color:rgba(255,255,255,0.45)}
+.db-num{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;display:block;line-height:1}
+.db-mon{font-size:10px;color:var(--light)}
+.date-btn.on .db-mon{color:rgba(255,255,255,0.45)}
+
+/* Time */
+.time-panel{background:var(--off);border:1px solid var(--rule);padding:28px}
+.time-big{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;text-align:center;line-height:1;letter-spacing:-1px;margin-bottom:2px}
+.time-sub{font-size:12px;font-weight:600;color:var(--light);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:24px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--rule);border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--near-black);border-radius:50%;cursor:pointer;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.3);background:var(--green)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--near-black);border-radius:50%;cursor:pointer;border:none}
+.time-labels{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--light);font-weight:500}
+
+/* Duration */
+.dur-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dur-btn{background:var(--white);border:1px solid var(--rule);padding:14px 6px;text-align:center;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--mid);transition:all .15s}
+.dur-btn:hover{border-color:var(--near-black);color:var(--near-black)}
+.dur-btn.on{background:var(--near-black);border-color:var(--near-black);color:var(--white)}
+
+/* Summary panel */
+.sum-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--mid);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.sum-row:last-child{border-bottom:none;padding-top:14px}
+.sum-k{font-size:13px;color:var(--mid)}
+.sum-v{font-size:13px;font-weight:600;color:var(--near-black)}
+.sum-total-k{font-size:15px;font-weight:600;color:var(--near-black)}
+.sum-total-v{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--green)}
+.confirm-btn{width:100%;background:var(--near-black);color:var(--white);border:none;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;padding:16px;cursor:pointer;margin-top:16px;transition:background .15s}
+.confirm-btn:hover{background:var(--green)}
+
+@media(max-width:800px){.main{grid-template-columns:1fr}.right{border-top:2px solid var(--near-black)}.left,.venue-banner,.book-sec-head,.book-sec-body{padding-left:20px;padding-right:20px}.date-grid{gap:3px}.dur-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <button class="back-btn" onclick="history.back()">← Back</button>
+  <a href="index.html" class="logo">COURT<span class="logo-dot">.</span></a>
+  <div style="width:100px"></div>
+</nav>
+<div class="main">
+  <div class="left">
+    <div class="venue-banner">
+      <div class="vb-sport" id="sportLabel">Football</div>
+      <div class="vb-name" id="venueName">Urban Sports Arena</div>
+      <div class="vb-meta" id="venueMeta">Andheri West · 7v7</div>
+    </div>
+
+    <div class="book-sec">
+      <div class="book-sec-head">Select date</div>
+      <div class="book-sec-body">
+        <div class="date-grid">
+          <button class="date-btn on" onclick="selDate(this,'Wed, 19 Feb 2026')"><div class="db-day">Wed</div><span class="db-num">19</span><div class="db-mon">Feb</div></button>
+          <button class="date-btn" onclick="selDate(this,'Thu, 20 Feb 2026')"><div class="db-day">Thu</div><span class="db-num">20</span><div class="db-mon">Feb</div></button>
+          <button class="date-btn" onclick="selDate(this,'Fri, 21 Feb 2026')"><div class="db-day">Fri</div><span class="db-num">21</span><div class="db-mon">Feb</div></button>
+          <button class="date-btn" onclick="selDate(this,'Sat, 22 Feb 2026')"><div class="db-day">Sat</div><span class="db-num">22</span><div class="db-mon">Feb</div></button>
+          <button class="date-btn" onclick="selDate(this,'Sun, 23 Feb 2026')"><div class="db-day">Sun</div><span class="db-num">23</span><div class="db-mon">Feb</div></button>
+          <button class="date-btn" onclick="selDate(this,'Mon, 24 Feb 2026')"><div class="db-day">Mon</div><span class="db-num">24</span><div class="db-mon">Feb</div></button>
+          <button class="date-btn" onclick="selDate(this,'Tue, 25 Feb 2026')"><div class="db-day">Tue</div><span class="db-num">25</span><div class="db-mon">Feb</div></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-sec">
+      <div class="book-sec-head">Select time</div>
+      <div class="book-sec-body">
+        <div class="time-panel">
+          <div class="time-big" id="timeBig">06:00</div>
+          <div class="time-sub" id="timeSub">Morning</div>
+          <input type="range" min="6" max="23" value="6" step="0.5" oninput="upTime(this.value)">
+          <div class="time-labels"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-sec">
+      <div class="book-sec-head">Duration</div>
+      <div class="book-sec-body">
+        <div class="dur-grid">
+          <button class="dur-btn on" onclick="selDur(this,1)">1 hr</button>
+          <button class="dur-btn" onclick="selDur(this,1.5)">1.5 hrs</button>
+          <button class="dur-btn" onclick="selDur(this,2)">2 hrs</button>
+          <button class="dur-btn" onclick="selDur(this,3)">3 hrs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="sum-title">Booking summary</div>
+    <div class="sum-row"><span class="sum-k">Venue</span><span class="sum-v" id="sumVenue">Urban Sports Arena</span></div>
+    <div class="sum-row"><span class="sum-k">Date</span><span class="sum-v" id="sumDate">Wed, 19 Feb 2026</span></div>
+    <div class="sum-row"><span class="sum-k">Time</span><span class="sum-v" id="sumTime">06:00 AM</span></div>
+    <div class="sum-row"><span class="sum-k">Duration</span><span class="sum-v" id="sumDur">1 hour</span></div>
+    <div class="sum-row"><span class="sum-total-k">Total</span><span class="sum-total-v" id="sumTotal">₹2,200</span></div>
+    <button class="confirm-btn" onclick="confirmBook()">Confirm booking</button>
+  </div>
+</div>
+<script>
+let price=2200,dur=1,tp='AM';
+window.addEventListener('DOMContentLoaded',function(){
+  const v=JSON.parse(sessionStorage.getItem('selectedVenue'));
+  if(v){price=v.price;document.getElementById('venueName').textContent=v.name;document.getElementById('venueMeta').textContent=v.location+' · '+v.details;document.getElementById('sumVenue').textContent=v.name;const icons={Football:'Football',Badminton:'Badminton',Cricket:'Cricket',Tennis:'Tennis'};document.getElementById('sportLabel').textContent=v.sport;document.getElementById('sumTotal').textContent='₹'+price.toLocaleString('en-IN');}
+});
+function selDate(btn,label){document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('sumDate').textContent=label;}
+function upTime(val){const h=Math.floor(val),m=(val%1)*60;tp=h>=12?'PM':'AM';const dh=h>12?h-12:(h===0?12:h),dm=m===0?'00':'30',ts=dh.toString().padStart(2,'0')+':'+dm;document.getElementById('timeBig').textContent=ts;document.getElementById('sumTime').textContent=ts+' '+tp;document.getElementById('timeSub').textContent=['Morning','Afternoon','Evening','Night'][h<12?0:h<17?1:h<21?2:3];}
+function selDur(btn,hrs){document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');dur=hrs;document.getElementById('sumDur').textContent=hrs===1?'1 hour':hrs+' hours';document.getElementById('sumTotal').textContent='₹'+Math.round(hrs*price).toLocaleString('en-IN');}
+function confirmBook(){alert('Booking confirmed! See you on the court.');window.location.href='index.html';}
+</script>
+</body>
+</html>

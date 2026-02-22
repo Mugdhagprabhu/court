@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Court — Book Sports Venues Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --off:#f5f5f5;
+  --near-black:#000000;
+  --mid:#666666;
+  --light:#999999;
+  --rule:#e5e5e5;
+  --accent:#000000;
+  --gray-light:#fafafa;
+  --gray-dark:#1a1a1a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--white);color:var(--near-black);font-size:14px;line-height:1.5;min-height:100vh}
+
+/* NAV */
+nav{height:60px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;background:var(--white);z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;letter-spacing:-0.5px;color:var(--near-black)}
+.logo-dot{color:var(--near-black)}
+.nav-mid{display:flex;gap:0}
+.nav-link{font-size:13px;font-weight:500;color:var(--mid);text-decoration:none;padding:0 20px;height:60px;display:flex;align-items:center;border-left:1px solid var(--rule);transition:color .2s}
+.nav-link:hover{color:var(--near-black)}
+.nav-cta{background:var(--near-black);color:var(--white);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;padding:10px 24px;border:none;cursor:pointer;text-decoration:none;margin-left:12px;transition:all .2s;letter-spacing:0.5px}
+.nav-cta:hover{background:var(--gray-dark)}
+
+/* HERO */
+.hero{position:relative;height:calc(100svh - 60px);max-height:900px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.6) 100%)}
+
+/* Ticker tape across top */
+.ticker-wrap{position:absolute;top:0;left:0;right:0;z-index:2;background:var(--near-black);height:32px;overflow:hidden;display:flex;align-items:center}
+.ticker{display:flex;gap:0;white-space:nowrap;animation:ticker 22s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.9);padding:0 32px;border-right:1px solid rgba(255,255,255,0.15)}
+.ticker-item.hi{color:#ffffff;font-weight:800}
+
+.hero-body{position:relative;z-index:2;padding:32px 32px 32px;margin-top:32px}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:12px}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(64px,11vw,140px);font-weight:900;line-height:0.9;letter-spacing:-1px;color:#fff;text-transform:uppercase;margin-bottom:0}
+.hero-h1 .accent{font-style:italic;color:#ffffff}
+
+/* Search bar pinned at bottom of hero */
+.hero-search{position:relative;z-index:2;background:var(--white);border-top:1px solid var(--rule);display:flex;height:64px;box-shadow:0 -2px 10px rgba(0,0,0,0.05)}
+.search-loc{flex:0 0 180px;border-right:1px solid var(--rule);display:flex;align-items:center;padding:0 18px;cursor:pointer;gap:8px;position:relative}
+.search-loc-inner{flex:1}
+.slabel{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);display:block}
+.sval{font-size:14px;font-weight:600;color:var(--near-black)}
+.loc-drop{position:absolute;top:100%;left:0;width:200px;background:var(--white);border:2px solid var(--near-black);border-top:none;display:none;z-index:20}
+.loc-drop.open{display:block}
+.loc-item{padding:11px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--rule);transition:background .1s}
+.loc-item:hover{background:var(--gray-light)}
+.loc-item:last-child{border-bottom:none}
+
+.sport-tabs-wrap{flex:1;display:flex;align-items:center;gap:0;padding:0 6px;overflow-x:auto}
+.sport-tab{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:6px 14px;border:1px solid var(--rule);margin:0 3px;color:var(--mid);background:transparent;cursor:pointer;transition:all .15s;white-space:nowrap}
+.sport-tab:hover{border-color:var(--near-black);color:var(--near-black)}
+.sport-tab.on{background:var(--near-black);color:var(--white);border-color:var(--near-black)}
+
+.search-go{flex:0 0 120px;background:var(--near-black);color:var(--white);border:none;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+.search-go:hover{background:var(--gray-dark)}
+
+/* STAT BAR */
+.stat-bar{border-bottom:1px solid var(--rule);display:flex;background:var(--gray-light)}
+.stat-cell{flex:1;padding:20px 24px;border-right:1px solid var(--rule)}
+.stat-cell:last-child{border-right:none}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;line-height:1;color:var(--near-black);letter-spacing:-0.5px}
+.stat-l{font-size:12px;color:var(--mid);margin-top:4px;font-weight:500;letter-spacing:0.3px}
+
+/* SECTION HEAD */
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:24px 32px 20px;border-bottom:1px solid var(--rule);background:var(--white)}
+.section-h{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--near-black)}
+.section-link{font-size:12px;font-weight:600;color:var(--mid);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color .2s}
+.section-link:hover{color:var(--near-black)}
+
+/* VENUE TABLE — newspaper-style listing */
+.venue-table{width:100%;border-collapse:collapse}
+.venue-row{border-bottom:1px solid var(--rule);cursor:pointer;transition:background .12s;display:grid;grid-template-columns:80px 120px 1fr auto auto 120px;align-items:center}
+.venue-row:hover{background:var(--gray-light)}
+.venue-row:last-child{border-bottom:none}
+.vr-num{padding:20px 16px 20px 24px;font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--rule);line-height:1}
+.vr-image{width:100px;height:80px;object-fit:cover;margin:10px;border-radius:2px;border:1px solid var(--rule);transition:opacity .2s}
+.venue-row:hover .vr-image{opacity:0.9}
+.vr-main{padding:18px 16px}
+.vr-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--near-black);margin-bottom:3px}
+.vr-meta{font-size:12px;color:var(--mid);display:flex;gap:12px;flex-wrap:wrap}
+.vr-tags{padding:18px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.vr-tag{font-size:11px;font-weight:600;color:var(--mid);background:var(--off);padding:3px 7px;border:1px solid var(--rule)}
+.vr-price{padding:18px 16px;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--near-black);white-space:nowrap;text-align:right}
+.vr-price-sub{font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--light);font-weight:400}
+.vr-action{padding:18px 24px 18px 0;text-align:right}
+.vr-btn{background:var(--near-black);color:var(--white);border:none;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:10px 24px;cursor:pointer;transition:all .2s;letter-spacing:0.8px}
+.vr-btn:hover{background:var(--gray-dark)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--light);display:inline-block;margin-right:5px}
+.status-dot.live{background:var(--near-black)}
+
+/* PLAYERS */
+.players-section{border-top:2px solid var(--near-black)}
+.players-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);gap:0}
+.player-card{border-right:1px solid var(--rule);padding:20px 20px 24px;cursor:pointer;transition:background .12s}
+.player-card:last-child{border-right:none}
+.player-card:hover{background:var(--gray-light)}
+.p-avatar{width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);margin-bottom:16px}
+.p-avatar-1{background:var(--near-black)}
+.p-avatar-2{background:var(--mid)}
+.p-avatar-3{background:var(--gray-dark)}
+.p-avatar-4{background:var(--light)}
+.p-initials{display:none}
+.p-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:0.02em;color:var(--near-black);line-height:1;margin-bottom:4px}
+.p-role{font-size:12px;color:var(--mid);margin-bottom:18px}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);padding-top:14px;margin-bottom:16px}
+.ps-n{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--near-black);text-align:center;line-height:1}
+.ps-l{font-size:10px;color:var(--light);text-align:center;margin-top:3px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.p-invite{width:100%;background:transparent;border:1px solid var(--rule);font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;color:var(--near-black);padding:10px;cursor:pointer;transition:all .2s;letter-spacing:0.3px}
+.p-invite:hover{background:var(--near-black);color:var(--white);border-color:var(--near-black)}
+
+/* HOST STRIP */
+.host-strip{background:var(--near-black);color:var(--white);display:flex;align-items:stretch;border-top:2px solid var(--near-black)}
+.host-left{flex:1;padding:48px 48px 48px 32px;border-right:1px solid rgba(255,255,255,0.1)}
+.host-tag{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.9);margin-bottom:14px}
+.host-h{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:0.92;letter-spacing:-0.5px;margin-bottom:16px}
+.host-h em{font-style:italic;color:rgba(255,255,255,0.3)}
+.host-body{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;max-width:420px}
+.host-items{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.host-item{font-size:13px;color:rgba(255,255,255,0.5);display:flex;gap:10px;align-items:flex-start}
+.host-item::before{content:'→';color:rgba(255,255,255,0.9);flex-shrink:0;font-weight:700}
+.host-right{flex:0 0 280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;gap:16px}
+.host-cta{background:var(--white);color:var(--near-black);font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;border:2px solid var(--white);padding:16px 32px;cursor:pointer;text-decoration:none;display:block;width:100%;text-align:center;transition:all .15s}
+.host-cta:hover{background:transparent;color:var(--white);border-color:var(--white)}
+.host-note{font-size:11px;color:rgba(255,255,255,0.3);text-align:center;font-weight:500}
+
+/* FOOTER */
+footer{border-top:2px solid var(--near-black);display:grid;grid-template-columns:2fr 1fr 1fr 1fr}
+.footer-col{padding:32px 24px 40px;border-right:1px solid var(--rule)}
+.footer-col:last-child{border-right:none}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;letter-spacing:-0.5px;color:var(--near-black);margin-bottom:10px}
+.footer-brand-dot{color:var(--near-black)}
+.footer-tagline{font-size:13px;color:var(--light);line-height:1.6;max-width:200px}
+.footer-col-h{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--near-black);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:var(--near-black)}
+.footer-bottom{grid-column:1/-1;border-top:1px solid var(--rule);padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:var(--light)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:12px;color:var(--light);text-decoration:none}
+.footer-legal a:hover{color:var(--near-black)}
+
+@media(max-width:900px){
+  nav{padding:0 20px;height:56px}.nav-mid{display:none}.hero-h1{font-size:clamp(56px,14vw,110px)}
+  .hero-body{padding:24px 20px 20px}.hero-search{height:auto;flex-wrap:wrap;box-shadow:0 -2px 8px rgba(0,0,0,0.05)}
+  .search-loc{flex:0 0 160px;height:52px}.sport-tabs-wrap{flex:0 0 100%;height:44px;border-top:1px solid var(--rule)}.search-go{flex:0 0 100%;height:44px;border-top:1px solid var(--rule)}
+  .stat-bar{display:grid;grid-template-columns:repeat(3,1fr)}.stat-cell{border-right:1px solid var(--rule)!important}
+  .venue-row{grid-template-columns:48px 80px 1fr auto;grid-template-rows:auto auto}.vr-num{font-size:20px;padding:16px 8px 0 16px}.vr-image{width:70px;height:60px;margin:8px}.vr-tags{display:none}.vr-action{grid-row:1;grid-column:4;padding:16px 16px 0 0}.vr-price{grid-column:3;grid-row:2;padding:4px 16px 16px}
+  .players-grid{grid-template-columns:repeat(2,1fr)}.player-card:nth-child(2n){border-right:none}
+  .host-strip{flex-direction:column}.host-right{flex:none;padding:24px;border-top:1px solid rgba(255,255,255,0.1)}
+  footer{grid-template-columns:1fr 1fr}.footer-col{border-right:none;border-bottom:1px solid var(--rule);padding:24px 20px}.footer-bottom{padding:12px 20px}
+}
+
+@media(max-width:640px){
+  body{font-size:13px}
+  .hero-body{padding:20px 16px 16px}
+  .hero-h1{font-size:clamp(40px,14vw,80px)}
+  .section-head{padding:18px 16px}
+  .section-h{font-size:18px}
+  .stat-cell{padding:14px 12px}
+  .venue-row{grid-template-columns:40px 72px 1fr;grid-template-rows:auto auto auto}
+  .vr-num{padding:14px 6px 0 12px}
+  .vr-image{width:64px;height:52px;margin:6px}
+  .vr-action{grid-row:1;grid-column:3;padding:14px 12px 0 0}
+  .vr-price{grid-column:3;grid-row:3;padding:4px 12px 14px}
+  .players-grid{grid-template-columns:1fr}
+  .player-card{border-right:none;border-bottom:1px solid var(--rule)}
+  .host-left{padding:32px 20px}
+  .host-right{padding:20px}
+  footer{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+@media(max-width:400px){
+  nav{padding:0 12px}
+  .hero-search{padding:0 12px}
+  .search-loc{flex:1 0 100%;border-right:none;border-bottom:1px solid var(--rule)}
+  .sport-tabs-wrap{padding:6px 0}
+  .ticker-item{padding:0 16px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">COURT<span class="logo-dot">.</span></div>
+  <div class="nav-mid">
+    <a href="#venues" class="nav-link">Venues</a>
+    <a href="#players" class="nav-link">Players</a>
+    <a href="listing.html" class="nav-link">List yours</a>
+  </div>
+  <a href="listing.html" class="nav-cta">List a venue</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="heroweb.jpeg" alt="Sports venue" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" id="heroImage">
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item hi">Juhu Turf — 2 slots left tonight</span>
+      <span class="ticker-item">Ace Badminton — courts open till midnight</span>
+      <span class="ticker-item hi">New: D.N. Nagar Cricket Nets</span>
+      <span class="ticker-item">Bandra ground sold out this weekend</span>
+      <span class="ticker-item hi">₹600/hr · Kandivali Nets</span>
+      <span class="ticker-item">Rahul K. looking for a 5-a-side in Andheri</span>
+      <span class="ticker-item hi">Juhu Turf — 2 slots left tonight</span>
+      <span class="ticker-item">Ace Badminton — courts open till midnight</span>
+      <span class="ticker-item hi">New: D.N. Nagar Cricket Nets</span>
+      <span class="ticker-item">Bandra ground sold out this weekend</span>
+      <span class="ticker-item hi">₹600/hr · Kandivali Nets</span>
+      <span class="ticker-item">Rahul K. looking for a 5-a-side in Andheri</span>
+    </div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-tag">Mumbai · Book a ground, not a headache</div>
+    <h1 class="hero-h1">BOOK<br>THE<br><span class="accent">COURT.</span></h1>
+  </div>
+
+  <!-- Inline search -->
+  <div class="hero-search">
+    <div class="search-loc" id="locTrigger" onclick="toggleLoc()">
+      <div class="search-loc-inner">
+        <span class="slabel">Location</span>
+        <span class="sval" id="locVal">Mumbai</span>
+      </div>
+      <div class="loc-drop" id="locDrop">
+        <div class="loc-item" onclick="setLoc('Bandra',event)">Bandra</div>
+        <div class="loc-item" onclick="setLoc('Andheri',event)">Andheri</div>
+        <div class="loc-item" onclick="setLoc('Powai',event)">Powai</div>
+        <div class="loc-item" onclick="setLoc('Thane',event)">Thane</div>
+        <div class="loc-item" onclick="setLoc('Panvel',event)">Panvel</div>
+      </div>
+    </div>
+    <div class="sport-tabs-wrap">
+      <button class="sport-tab on" onclick="setTab(this)">All</button>
+      <button class="sport-tab" onclick="goSport(this,'football.html')">Football</button>
+      <button class="sport-tab" onclick="goSport(this,'badminton.html')">Badminton</button>
+      <button class="sport-tab" onclick="goSport(this,'cricket.html')">Cricket</button>
+      <button class="sport-tab" onclick="setTab(this)">Tennis</button>
+    </div>
+    <button class="search-go">Find →</button>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-cell"><div class="stat-n">312</div><div class="stat-l">Venues listed</div></div>
+  <div class="stat-cell"><div class="stat-n">9,400</div><div class="stat-l">Active players</div></div>
+  <div class="stat-cell"><div class="stat-n">₹550</div><div class="stat-l">Cheapest booking</div></div>
+  <div class="stat-cell"><div class="stat-n">4.6</div><div class="stat-l">Avg venue rating</div></div>
+</div>
+
+<!-- VENUES -->
+<section id="venues">
+  <div class="section-head">
+    <div class="section-h">Venues near you</div>
+    <a href="football.html" class="section-link">View all →</a>
+  </div>
+  <div style="overflow-x:auto">
+    <div style="min-width:680px">
+
+      <!-- Row -->
+      <div class="venue-row" onclick="bookNow('venue1')">
+        <div class="vr-num">01</div>
+        <img src="heroweb.jpeg" alt="Juhu Sports Turf" class="vr-image">
+        <div class="vr-main">
+          <div class="vr-name">Juhu Sports Turf</div>
+          <div class="vr-meta">
+            <span><span class="status-dot live"></span>Available now</span>
+            <span>Juhu</span>
+            <span>Football · 7v7</span>
+            <span>★ 4.6</span>
+          </div>
+        </div>
+        <div class="vr-tags">
+          <span class="vr-tag">7v7</span>
+          <span class="vr-tag">Floodlights</span>
+        </div>
+        <div class="vr-price">₹2,200<br><span class="vr-price-sub">/hour</span></div>
+        <div class="vr-action"><button class="vr-btn">Book now</button></div>
+      </div>
+
+      <div class="venue-row" onclick="bookNow('venue2')">
+        <div class="vr-num">02</div>
+        <img src="b1.jpg" alt="Powai Badminton Hall" class="vr-image">
+        <div class="vr-main">
+          <div class="vr-name">Powai Badminton Hall</div>
+          <div class="vr-meta">
+            <span><span class="status-dot live"></span>Available now</span>
+            <span>Powai</span>
+            <span>Badminton · 6 courts</span>
+            <span>★ 4.9</span>
+          </div>
+        </div>
+        <div class="vr-tags">
+          <span class="vr-tag">AC</span>
+          <span class="vr-tag">Coaching</span>
+          <span class="vr-tag">Open till midnight</span>
+        </div>
+        <div class="vr-price">₹850<br><span class="vr-price-sub">/hour</span></div>
+        <div class="vr-action"><button class="vr-btn">Book now</button></div>
+      </div>
+
+      <div class="venue-row" onclick="bookNow('venue7')">
+        <div class="vr-num">03</div>
+        <img src="c2.jpg" alt="Bandra Reclamation Ground" class="vr-image">
+        <div class="vr-main">
+          <div class="vr-name">Bandra Reclamation Ground</div>
+          <div class="vr-meta">
+            <span><span class="status-dot"></span>3 slots left</span>
+            <span>Bandra West</span>
+            <span>Football · 11v11</span>
+            <span>★ 4.7</span>
+          </div>
+        </div>
+        <div class="vr-tags">
+          <span class="vr-tag">Natural grass</span>
+          <span class="vr-tag">Full size</span>
+          <span class="vr-tag">Parking</span>
+          <span class="vr-tag">Often busy</span>
+        </div>
+        <div class="vr-price">₹3,500<br><span class="vr-price-sub">/hour</span></div>
+        <div class="vr-action"><button class="vr-btn">Book now</button></div>
+      </div>
+
+      <div class="venue-row" onclick="bookNow('venue5')">
+        <div class="vr-num">04</div>
+        <img src="c1.jpg" alt="Kandivali Cricket Nets" class="vr-image">
+        <div class="vr-main">
+          <div class="vr-name">Kandivali Cricket Nets</div>
+          <div class="vr-meta">
+            <span><span class="status-dot live"></span>Available now</span>
+            <span>Kandivali</span>
+            <span>Cricket · 6 nets</span>
+            <span>★ 4.5</span>
+          </div>
+        </div>
+        <div class="vr-tags">
+          <span class="vr-tag">Bowling machine</span>
+        </div>
+        <div class="vr-price">₹550<br><span class="vr-price-sub">/hour</span></div>
+        <div class="vr-action"><button class="vr-btn">Book now</button></div>
+      </div>
+
+      <div class="venue-row" onclick="bookNow('venue3')">
+        <div class="vr-num">05</div>
+        <img src="b2.jpg" alt="Hill Road Badminton Centre" class="vr-image">
+        <div class="vr-main">
+          <div class="vr-name">Hill Road Badminton Centre</div>
+          <div class="vr-meta">
+            <span><span class="status-dot live"></span>Available now</span>
+            <span>Bandra</span>
+            <span>Badminton · 4 courts</span>
+            <span>★ 4.4</span>
+          </div>
+        </div>
+        <div class="vr-tags">
+          <span class="vr-tag">Hard surface</span>
+          <span class="vr-tag">Changing rooms</span>
+        </div>
+        <div class="vr-price">₹1,100<br><span class="vr-price-sub">/hour</span></div>
+        <div class="vr-action"><button class="vr-btn">Book now</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="players" style="border-top:2px solid var(--near-black)">
+  <div class="section-head">
+    <div class="section-h">Need a game? Find someone</div>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="players-grid">
+    <div class="player-card">
+      <div class="p-avatar p-avatar-1">RK</div>
+      <div class="p-name">Rahul Kumar</div>
+      <div class="p-role">Intermediate · Football</div>
+      <div class="p-stats">
+        <div><div class="ps-n">52</div><div class="ps-l">Games</div></div>
+        <div><div class="ps-n">4.2</div><div class="ps-l">Rating</div></div>
+        <div><div class="ps-n">88%</div><div class="ps-l">Shows</div></div>
+      </div>
+      <button class="p-invite" onclick="invitePlayer('player1')">Send invite</button>
+    </div>
+    <div class="player-card">
+      <div class="p-avatar p-avatar-2">PS</div>
+      <div class="p-name">Priya Shah</div>
+      <div class="p-role">Advanced · Badminton</div>
+      <div class="p-stats">
+        <div><div class="ps-n">103</div><div class="ps-l">Games</div></div>
+        <div><div class="ps-n">4.8</div><div class="ps-l">Rating</div></div>
+        <div><div class="ps-n">97%</div><div class="ps-l">Shows</div></div>
+      </div>
+      <button class="p-invite" onclick="invitePlayer('player2')">Send invite</button>
+    </div>
+    <div class="player-card">
+      <div class="p-avatar p-avatar-3">AM</div>
+      <div class="p-name">Aditya Mehta</div>
+      <div class="p-role">Intermediate · Tennis</div>
+      <div class="p-stats">
+        <div><div class="ps-n">31</div><div class="ps-l">Games</div></div>
+        <div><div class="ps-n">3.9</div><div class="ps-l">Rating</div></div>
+        <div><div class="ps-n">79%</div><div class="ps-l">Shows</div></div>
+      </div>
+      <button class="p-invite" onclick="invitePlayer('player3')">Send invite</button>
+    </div>
+    <div class="player-card">
+      <div class="p-avatar p-avatar-4">NK</div>
+      <div class="p-name">Nisha Kapoor</div>
+      <div class="p-role">Competitive · Football</div>
+      <div class="p-stats">
+        <div><div class="ps-n">127</div><div class="ps-l">Games</div></div>
+        <div><div class="ps-n">4.7</div><div class="ps-l">Rating</div></div>
+        <div><div class="ps-n">94%</div><div class="ps-l">Shows</div></div>
+      </div>
+      <button class="p-invite" onclick="invitePlayer('player4')">Send invite</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<div class="host-strip">
+  <div class="host-left">
+    <div class="host-tag">Own a court or ground?</div>
+    <h2 class="host-h">FILL<br>YOUR<br><em>calendar.</em></h2>
+    <p class="host-body">312 venues already use Court to fill their off-peak slots. Calendar sync, instant payouts, no subscription.</p>
+    <div class="host-items">
+      <div class="host-item">Commission-only, nothing upfront</div>
+      <div class="host-item">Manage bookings from your phone</div>
+      <div class="host-item">Goes live within 24 hours of listing</div>
+    </div>
+  </div>
+  <div class="host-right">
+    <a href="listing.html" class="host-cta">List your venue</a>
+    <div class="host-note">Takes less than 5 minutes</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-col">
+    <div class="footer-brand">COURT<span class="footer-brand-dot">.</span></div>
+    <p class="footer-tagline">Book a ground in Mumbai. No calls, no WhatsApp groups.</p>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-h">Platform</div>
+    <ul class="footer-links">
+      <li><a href="#venues">Find venues</a></li>
+      <li><a href="#players">Find players</a></li>
+      <li><a href="#">My bookings</a></li>
+      <li><a href="#">How it works</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-h">Sports</div>
+    <ul class="footer-links">
+      <li><a href="football.html">Football</a></li>
+      <li><a href="badminton.html">Badminton</a></li>
+      <li><a href="cricket.html">Cricket</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-h">Company</div>
+    <ul class="footer-links">
+      <li><a href="#">About</a></li>
+      <li><a href="listing.html">List a venue</a></li>
+      <li><a href="#">Support</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Court. All rights reserved.</span>
+    <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+const vd={venue1:{name:"Juhu Sports Turf",location:"Juhu",sport:"Football",details:"7v7",price:2200},venue2:{name:"Powai Badminton Hall",location:"Powai",sport:"Badminton",details:"6 Courts",price:850},venue3:{name:"Hill Road Badminton Centre",location:"Bandra",sport:"Badminton",details:"4 Courts",price:1100},venue5:{name:"Kandivali Cricket Nets",location:"Kandivali",sport:"Cricket",details:"6 Nets",price:550},venue7:{name:"Bandra Reclamation Ground",location:"Bandra West",sport:"Football",details:"11v11",price:3500}};
+const pd={player1:{name:"Rahul Kumar",initials:"RK",position:"Forward",level:"Intermediate",rating:"4.7",gradient:"from-blue-400 to-blue-600"},player2:{name:"Priya Shah",initials:"PS",position:"Singles",level:"Advanced",rating:"4.9",gradient:"from-pink-400 to-purple-600"},player3:{name:"Aditya Mehta",initials:"AM",position:"All-court",level:"Expert",rating:"4.8",gradient:"from-orange-400 to-red-600"},player4:{name:"Nisha Kapoor",initials:"NK",position:"Midfielder",level:"Pro",rating:"4.9",gradient:"from-green-400 to-teal-600"}};
+function bookNow(id){sessionStorage.setItem('selectedVenue',JSON.stringify(vd[id]));window.location.href='booking.html';}
+function invitePlayer(id){sessionStorage.setItem('selectedPlayer',JSON.stringify(pd[id]));window.location.href='invite-player.html';}
+function toggleLoc(){document.getElementById('locDrop').classList.toggle('open');}
+function setLoc(v,e){e.stopPropagation();document.getElementById('locVal').textContent=v;document.getElementById('locDrop').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#locTrigger'))document.getElementById('locDrop').classList.remove('open');});
+function setTab(el){document.querySelectorAll('.sport-tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+function goSport(el,url){setTab(el);window.location.href=url;}
+</script>
+</body>
+</html>

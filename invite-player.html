@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>List a Venue — Court</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--white:#ffffff;--off:#f7f7f5;--near-black:#111110;--mid:#555550;--light:#aaaaaa;--rule:#ddddda;--green:#16a34a}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--white);color:var(--near-black);font-size:14px;min-height:100vh;display:flex;flex-direction:column}
+nav{height:52px;border-bottom:2px solid var(--near-black);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;background:var(--white);z-index:100}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;letter-spacing:-0.5px;color:var(--near-black);text-decoration:none}
+.logo-dot{color:var(--green)}
+.nav-mid{display:flex;gap:0}
+.nav-link{font-size:13px;font-weight:500;color:var(--mid);text-decoration:none;padding:0 16px;height:52px;display:flex;align-items:center;border-left:1px solid var(--rule);transition:color .15s}
+.nav-link:hover{color:var(--near-black)}
+.back-btn{font-size:13px;font-weight:600;color:var(--mid);background:none;border:none;cursor:pointer;text-decoration:none;padding:0 12px;height:52px;display:flex;align-items:center;gap:6px;border-right:1px solid var(--rule);transition:color .15s}
+.back-btn:hover{color:var(--near-black)}
+.page-head{background:var(--near-black);color:var(--white);padding:36px 32px 32px;border-bottom:2px solid var(--near-black)}
+.ph-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.ph-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,7vw,80px);font-weight:900;text-transform:uppercase;line-height:0.9;letter-spacing:-1px;margin-bottom:12px}
+.ph-title em{font-style:italic;color:rgba(255,255,255,0.28)}
+.ph-sub{font-size:14px;color:rgba(255,255,255,0.5);max-width:420px;line-height:1.6;margin-bottom:22px}
+.perks{display:flex;gap:24px;flex-wrap:wrap}
+.perk{font-size:12px;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:7px}
+.perk::before{content:'→';color:var(--green);font-weight:700}
+.main{max-width:720px;margin:0 auto;padding:44px 24px 80px;flex:1}
+.form-block{border:1px solid var(--rule);margin-bottom:2px}
+.form-block-head{padding:13px 20px;background:var(--off);border-bottom:1px solid var(--rule);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--mid)}
+.form-block-body{padding:22px 20px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.field-row:last-child{margin-bottom:0}
+label{display:block;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);margin-bottom:5px}
+.f-input,.f-select,.f-textarea{width:100%;background:var(--white);color:var(--near-black);border:1px solid var(--rule);padding:9px 12px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;outline:none;transition:border-color .15s;border-radius:0}
+.f-input::placeholder,.f-textarea::placeholder{color:var(--light)}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--near-black)}
+.f-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23aaaaaa' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.f-textarea{resize:none;line-height:1.6}
+.am-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.am-label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 10px;border:1px solid var(--rule);font-size:13px;color:var(--mid);transition:all .15s;background:var(--white)}
+.am-label:hover{border-color:var(--near-black);color:var(--near-black)}
+.am-label input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:13px;height:13px;border:1px solid var(--rule);background:var(--white);cursor:pointer;flex-shrink:0;transition:all .15s}
+.am-label input[type="checkbox"]:checked{background:var(--near-black);border-color:var(--near-black)}
+.am-label input[type="checkbox"]:checked::after{content:"";display:block;width:3px;height:6px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg) translate(1px,-1px);margin:1px auto 0}
+.upload-area{border:2px dashed var(--rule);padding:32px;text-align:center;cursor:pointer;transition:border-color .15s;background:var(--off)}
+.upload-area:hover{border-color:var(--near-black)}
+.upload-icon{font-size:24px;margin-bottom:8px}
+.upload-text{font-size:13px;color:var(--mid)}
+.form-actions{display:flex;gap:12px;padding:20px;border-top:1px solid var(--rule);background:var(--off)}
+.cancel-btn{background:transparent;border:1px solid var(--rule);font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;color:var(--mid);padding:10px 20px;cursor:pointer;transition:all .15s}
+.cancel-btn:hover{border-color:var(--near-black);color:var(--near-black)}
+.submit-btn{flex:1;background:var(--near-black);color:var(--white);border:none;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:12px 24px;cursor:pointer;transition:background .15s}
+.submit-btn:hover{background:var(--green)}
+.note-box{border:1px solid var(--rule);border-left:3px solid var(--green);padding:14px 16px;margin-top:16px;display:flex;gap:12px;align-items:flex-start}
+.note-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.note-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px}
+.note-body{font-size:12px;color:var(--mid);line-height:1.5}
+footer{background:var(--near-black);color:var(--white);border-top:2px solid var(--near-black);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;margin-top:auto}
+.footer-col{padding:28px 24px 36px;border-right:1px solid rgba(255,255,255,0.08)}
+.footer-col:last-child{border-right:none}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--white);margin-bottom:8px}
+.footer-brand-dot{color:var(--green)}
+.footer-tagline{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;max-width:190px}
+.footer-col-h{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:12px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,0.08);padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:12px;color:rgba(255,255,255,0.25);text-decoration:none}
+.footer-legal a:hover{color:rgba(255,255,255,0.7)}
+@media(max-width:800px){nav{padding:0 16px}.nav-mid{display:none}.page-head{padding:28px 20px 24px}.main{padding:32px 16px 60px}.field-row{grid-template-columns:1fr}.am-grid{grid-template-columns:repeat(2,1fr)}footer{grid-template-columns:1fr 1fr}.footer-col{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08)}.footer-bottom{padding:12px 16px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back-btn">← Back</a>
+  <a href="index.html" class="logo">COURT<span class="logo-dot">.</span></a>
+  <div class="nav-mid">
+    <a href="index.html#venues" class="nav-link">Venues</a>
+    <a href="index.html#players" class="nav-link">Players</a>
+  </div>
+</nav>
+<div class="page-head">
+  <div class="ph-eyebrow">Own a ground or court?</div>
+  <h1 class="ph-title">LIST<br>YOUR<br><em>VENUE.</em></h1>
+  <p class="ph-sub">Fill your off-peak slots. No subscription, no upfront. Commission only when you earn.</p>
+  <div class="perks">
+    <div class="perk">No upfront cost</div>
+    <div class="perk">Live within 24 hours</div>
+    <div class="perk">Manage from your phone</div>
+  </div>
+</div>
+<div class="main">
+  <form id="listingForm">
+    <div class="form-block">
+      <div class="form-block-head">Venue details</div>
+      <div class="form-block-body">
+        <div class="field"><label for="venueName">Venue name *</label><input type="text" id="venueName" class="f-input" placeholder="What do you call it?" required></div>
+        <div class="field-row">
+          <div><label for="sportType">Sport *</label><select id="sportType" class="f-select" required><option value="">Select sport</option><option>Football</option><option>Cricket</option><option>Badminton</option><option>Tennis</option><option>Basketball</option><option>Volleyball</option><option>Other</option></select></div>
+          <div><label for="capacity">Format / capacity *</label><input type="text" id="capacity" class="f-input" placeholder="e.g. 7v7, 6 courts" required></div>
+        </div>
+        <div class="field"><label for="surface">Surface type</label><input type="text" id="surface" class="f-input" placeholder="e.g. Synthetic turf, wood floor, concrete"></div>
+      </div>
+    </div>
+    <div class="form-block">
+      <div class="form-block-head">Location</div>
+      <div class="form-block-body">
+        <div class="field"><label for="address">Full address *</label><textarea id="address" class="f-textarea" rows="2" placeholder="Street, landmark" required></textarea></div>
+        <div class="field-row">
+          <div><label for="area">Area *</label><input type="text" id="area" class="f-input" placeholder="e.g. Andheri West" required></div>
+          <div><label for="city">City *</label><input type="text" id="city" class="f-input" value="Mumbai"></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-block">
+      <div class="form-block-head">Pricing & hours</div>
+      <div class="form-block-body">
+        <div class="field-row">
+          <div><label for="price">Price per hour (₹) *</label><input type="number" id="price" class="f-input" placeholder="e.g. 1500" required></div>
+          <div><label for="courts">Courts / pitches *</label><input type="number" id="courts" class="f-input" placeholder="e.g. 4" required></div>
+        </div>
+        <div class="field-row">
+          <div><label for="open">Opens at *</label><input type="time" id="open" class="f-input" required></div>
+          <div><label for="close">Closes at *</label><input type="time" id="close" class="f-input" required></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-block">
+      <div class="form-block-head">Amenities</div>
+      <div class="form-block-body">
+        <div class="am-grid">
+          <label class="am-label"><input type="checkbox" name="am" value="parking"> Parking</label>
+          <label class="am-label"><input type="checkbox" name="am" value="washroom"> Washroom</label>
+          <label class="am-label"><input type="checkbox" name="am" value="changing"> Changing room</label>
+          <label class="am-label"><input type="checkbox" name="am" value="ac"> Air-conditioning</label>
+          <label class="am-label"><input type="checkbox" name="am" value="floodlights"> Floodlights</label>
+          <label class="am-label"><input type="checkbox" name="am" value="cafeteria"> Cafeteria</label>
+          <label class="am-label"><input type="checkbox" name="am" value="firstaid"> First aid</label>
+          <label class="am-label"><input type="checkbox" name="am" value="equipment"> Equipment hire</label>
+          <label class="am-label"><input type="checkbox" name="am" value="wifi"> WiFi</label>
+        </div>
+      </div>
+    </div>
+    <div class="form-block">
+      <div class="form-block-head">Contact</div>
+      <div class="form-block-body">
+        <div class="field-row">
+          <div><label for="owner">Your name *</label><input type="text" id="owner" class="f-input" placeholder="Full name" required></div>
+          <div><label for="phone">Phone *</label><input type="tel" id="phone" class="f-input" placeholder="+91 98765 43210" required></div>
+        </div>
+        <div class="field"><label for="email">Email *</label><input type="email" id="email" class="f-input" placeholder="where we send updates" required></div>
+      </div>
+    </div>
+    <div class="form-block">
+      <div class="form-block-head">Tell players about it</div>
+      <div class="form-block-body">
+        <div class="field"><textarea id="desc" class="f-textarea" rows="4" placeholder="Parking situation, nearby landmarks, rules, what makes your place worth the trip..."></textarea></div>
+      </div>
+    </div>
+    <div class="form-block">
+      <div class="form-block-head">Photos</div>
+      <div class="form-block-body">
+        <div class="upload-area" onclick="document.getElementById('imgs').click()">
+          <div class="upload-icon">📸</div>
+          <p class="upload-text"><span id="uploadTxt">Click to upload photos</span> or drag and drop</p>
+          <p style="font-size:11px;color:var(--light);margin-top:5px">JPG or PNG, up to 10MB each</p>
+          <input type="file" id="imgs" name="images" multiple accept="image/*" style="display:none">
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="cancel-btn" onclick="window.location.href='index.html'">Cancel</button>
+      <button type="submit" class="submit-btn">Submit for review →</button>
+    </div>
+  </form>
+  <div class="note-box">
+    <div class="note-icon">⚡</div>
+    <div>
+      <div class="note-title">What happens next</div>
+      <p class="note-body">We review listings within 24–48 hours and reach out by phone or email. Once approved, your venue goes live and players can book immediately.</p>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-col"><div class="footer-brand">COURT<span class="footer-brand-dot">.</span></div><p class="footer-tagline">Book a ground in Mumbai. No calls, no WhatsApp groups.</p></div>
+  <div class="footer-col"><div class="footer-col-h">Platform</div><ul class="footer-links"><li><a href="index.html#venues">Find venues</a></li><li><a href="index.html#players">Find players</a></li><li><a href="#">My bookings</a></li></ul></div>
+  <div class="footer-col"><div class="footer-col-h">Sports</div><ul class="footer-links"><li><a href="football.html">Football</a></li><li><a href="badminton.html">Badminton</a></li><li><a href="cricket.html">Cricket</a></li></ul></div>
+  <div class="footer-col"><div class="footer-col-h">Company</div><ul class="footer-links"><li><a href="#">About</a></li><li><a href="#">Support</a></li></ul></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Court.</span><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+<script>
+document.getElementById('listingForm').addEventListener('submit',function(e){e.preventDefault();const am=[...document.querySelectorAll('input[name="am"]:checked')].map(c=>c.value);alert('Submitted! We\'ll be in touch within 24 hours.');window.location.href='index.html';});
+document.getElementById('imgs').addEventListener('change',function(e){if(e.target.files.length)document.getElementById('uploadTxt').textContent=e.target.files.length+' file'+(e.target.files.length>1?'s':'')+' selected';});
+</script>
+</body>
+</html>
